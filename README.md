@@ -1,5 +1,5 @@
 # Campus Registration Program
-A campus registration program for CCSU.
+A simple campus registration program for CCSU.
 
 Instructions:
 You have unlimited attempts to submit the assignment. Your last attempt will be graded.  Before submitting, run ypur code to see if it works properly.
