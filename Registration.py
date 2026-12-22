@@ -52,7 +52,6 @@ def validate_name(name):
     if not isinstance(name, str):
         raise ValueError("Participant name must be text.")
     name = name.strip()
-
     if not name:
         raise ValueError("Participant name cannot be empty.")
     return name
@@ -64,27 +63,29 @@ def validate_participant_type(participant_type):
         raise ValueError("Participant type must be text.")
     participant_type = participant_type.strip().lower()
     if participant_type not in PARTICIPANT_TYPES:
-        raise ValueError(
-            "Participant type must be s, e, or g."
-        )
+        raise ValueError("Participant type must be s, e, or g.")
     return participant_type
 
 
-def validate_registration_day(day):
-    """Validate that registration day is between 1 and 7."""
+def validate_registration_day(day: int | str) -> int:
+    """
+    Validate that the registration day is a whole
+    number between 1 and 7.
+    """
     if isinstance(day, bool):
-        raise ValueError("Registration day must be a number.")
-    try:
-        day = int(day)
-    except (ValueError, TypeError, OverflowError):
-        raise ValueError(
-            "Registration day must be a whole number."
-        ) from None
-    if not 1 <= day <= 7:
-        raise ValueError(
-            "Registration day must be between 1 and 7."
-        )
-    return day
+        raise ValueError("Registration day must be a whole number.")
+    if isinstance(day, int):
+        validated_day = day
+    elif isinstance(day, str):
+        day = day.strip()
+        if not day.isdecimal():
+            raise ValueError("Registration day must be a whole number.")
+        validated_day = int(day)
+    else:
+        raise ValueError("Registration day must be a whole number.")
+    if not 1 <= validated_day <= 7:
+        raise ValueError("Registration day must be between 1 and 7.")
+    return validated_day
 
 
 def validate_yes_no(selection):
